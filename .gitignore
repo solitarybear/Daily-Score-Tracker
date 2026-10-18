@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+backups/
+exports/
+*.log
+.DS_Store

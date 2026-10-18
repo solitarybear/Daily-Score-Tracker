@@ -1,0 +1,251 @@
+.card {
+  background-color: @card_bg_color;
+  border: 1px solid alpha(@borders, 0.65);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 2px alpha(black, 0.06);
+}
+
+.hero-card {
+  padding: 20px 24px;
+  background-color: alpha(@accent_bg_color, 0.07);
+  border: 1px solid alpha(@accent_bg_color, 0.18);
+}
+
+.hero-score-context {
+  font-size: 0.95em;
+}
+
+.hero-heading {
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hero-date {
+  font-size: 1.35em;
+  font-weight: 800;
+}
+
+.section-card {
+  padding: 16px 18px;
+}
+
+.section-title {
+  font-size: 1.06em;
+  font-weight: 700;
+}
+
+.section-score {
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  color: @accent_color;
+}
+
+.section-footer {
+  font-size: 0.88em;
+  color: alpha(@window_fg_color, 0.7);
+  font-feature-settings: "tnum";
+}
+
+.section-progress trough {
+  min-height: 5px;
+  border-radius: 99px;
+  background-color: alpha(@window_fg_color, 0.09);
+}
+
+.section-progress progress {
+  min-height: 5px;
+  border-radius: 99px;
+  background-color: @accent_bg_color;
+}
+
+.section-progress.complete progress {
+  background-color: #26a269;
+}
+
+.activity-row {
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.activity-row.missing {
+  background-color: alpha(#e5a50a, 0.08);
+}
+
+.activity-name {
+  font-weight: 500;
+}
+
+.activity-detail {
+  font-size: 0.82em;
+}
+
+.target-label {
+  font-size: 0.86em;
+  font-feature-settings: "tnum";
+}
+
+.points {
+  font-size: 0.86em;
+  color: alpha(@window_fg_color, 0.64);
+  font-feature-settings: "tnum";
+}
+
+.badge {
+  border-radius: 99px;
+  padding: 1px 8px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.badge-complete {
+  color: #1b8553;
+  background-color: alpha(#26a269, 0.16);
+}
+
+.badge-incomplete {
+  color: #9a6700;
+  background-color: alpha(#e5a50a, 0.18);
+}
+
+.badge-neutral {
+  color: alpha(@window_fg_color, 0.75);
+  background-color: alpha(@window_fg_color, 0.08);
+}
+
+.badge-danger {
+  color: #c01c28;
+  background-color: alpha(#c01c28, 0.14);
+}
+
+.binary-done:checked {
+  color: #1b8553;
+  background-color: alpha(#26a269, 0.16);
+}
+
+.binary-not-done:checked {
+  color: #c01c28;
+  background-color: alpha(#c01c28, 0.13);
+}
+
+.note-active {
+  color: @accent_color;
+}
+
+.summary-tile {
+  min-width: 140px;
+  padding: 14px 16px;
+}
+
+.summary-title {
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.summary-value {
+  font-size: 1.75em;
+  font-weight: 800;
+  font-feature-settings: "tnum";
+}
+
+.summary-subtitle {
+  font-size: 0.82em;
+}
+
+.subsection-title {
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.thin-progress trough {
+  min-height: 5px;
+  border-radius: 99px;
+  background-color: alpha(@window_fg_color, 0.08);
+}
+
+.thin-progress progress {
+  min-height: 5px;
+  border-radius: 99px;
+  background-color: @accent_bg_color;
+}
+
+.settings-card {
+  padding: 18px;
+}
+
+.settings-card-title {
+  font-size: 1.02em;
+  font-weight: 700;
+}
+
+.weight-total {
+  font-feature-settings: "tnum";
+  font-weight: 700;
+}
+
+.weight-total.invalid {
+  color: #c01c28;
+}
+
+.weight-total.valid {
+  color: #1b8553;
+}
+
+.heatmap-legend {
+  font-size: 0.82em;
+}
+
+.chart-card {
+  padding: 16px 18px;
+}
+
+.chart-title {
+  font-size: 1.02em;
+  font-weight: 700;
+}
+
+.chart-subtitle {
+  font-size: 0.86em;
+}
+
+.entry-error {
+  color: #c01c28;
+}
+
+.muted-small {
+  font-size: 0.82em;
+  color: alpha(@window_fg_color, 0.65);
+}
+
+.section-color-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 99px;
+}
+
+.activity-editor-row {
+  padding: 8px;
+}
+
+.task-check {
+  min-width: 24px;
+}
+
+.view-padding {
+  padding: 22px;
+}
+
+.filter-card {
+  padding: 12px 16px;
+}
+
+.correlation-value {
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+.empty-card {
+  padding: 28px;
+}

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Daily Score Tracker
+GenericName=Daily Score Tracker
+Comment=Record, calculate, visualize, and analyze your daily score
+Exec=@APP_DIR@/run.sh
+Icon=io.github.aman2060.DailyScore
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=io.github.aman2060.DailyScore
+Keywords=score;daily;habit;tracker;analytics;
