@@ -461,7 +461,7 @@ class ActivityRow(Gtk.Box):
             self._points_label.set_text(f"— / {score.available:g}")
             self.add_css_class("missing")
         else:
-            self._points_label.set_text(f"{score.earned:g} / {score.available:g}")
+            self._points_label.set_text(f"{round(score.earned, 1):g} / {score.available:g}")
             self.remove_css_class("missing")
 
 

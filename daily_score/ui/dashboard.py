@@ -177,7 +177,7 @@ class DashboardView(Gtk.Box):
     def _build_sections_area(self) -> None:
         self._sections_flow = Gtk.FlowBox()
         self._sections_flow.set_selection_mode(Gtk.SelectionMode.NONE)
-        self._sections_flow.set_homogeneous(True)
+        self._sections_flow.set_homogeneous(False)
         self._sections_flow.set_max_children_per_line(2)
         self._sections_flow.set_min_children_per_line(1)
         self._sections_flow.set_column_spacing(14)

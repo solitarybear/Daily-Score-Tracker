@@ -94,13 +94,17 @@ class SettingsWindow(Adw.Window):
         self.set_content(self.toasts)
 
         self.general_page, self.general_box = self._make_page(
-            "General", "general"
+            "General", "general", "emblem-system-symbolic"
         )
         self.scoring_page, self.scoring_box = self._make_page(
-            "Scoring", "scoring"
+            "Scoring", "scoring", "view-list-bullet-symbolic"
         )
-        self.data_page, self.data_box = self._make_page("Data", "data")
-        self.about_page, self.about_box = self._make_page("About", "about")
+        self.data_page, self.data_box = self._make_page(
+            "Data", "data", "drive-harddisk-symbolic"
+        )
+        self.about_page, self.about_box = self._make_page(
+            "About", "about", "help-about-symbolic"
+        )
         self._build_general()
         self._build_scoring()
         self._build_data()
@@ -110,7 +114,7 @@ class SettingsWindow(Adw.Window):
         self.save_button.connect("clicked", lambda _button: self._publish())
         reset_button.connect("clicked", lambda _button: self._reset())
 
-    def _make_page(self, title: str, name: str):
+    def _make_page(self, title: str, name: str, icon: str):
         scroller = Gtk.ScrolledWindow()
         scroller.set_vexpand(True)
         scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
@@ -124,7 +128,7 @@ class SettingsWindow(Adw.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         clamp.set_child(box)
         scroller.set_child(clamp)
-        self.stack.add_titled(scroller, name, title)
+        self.stack.add_titled_with_icon(scroller, name, title, icon)
         return scroller, box
 
     def _toast(self, message: str) -> None:
@@ -247,7 +251,7 @@ class SettingsWindow(Adw.Window):
     def _build_scoring(self) -> None:
         intro = Gtk.Label(
             label="Section weights must total 100. Activity points must match their section weight. "
-            "The default resolves the original 102-point draft by reducing Study & Work from 62 to 60.",
+            "Use Scale weights or Distribute points to rebalance explicitly; nothing is normalized automatically.",
             xalign=0,
             wrap=True,
         )
@@ -854,7 +858,6 @@ class SettingsWindow(Adw.Window):
         scoring_note = Gtk.Label(
             label="Default scoring: Study & Work 60, Sleep 12, Exercise 8, Discipline 7, "
             "Diet 5, Family Calls 5, Obligations 3. "
-            "The original draft totaled 102, so Study & Work was reduced by 2 for the initial version. "
             "Everything is editable in the Scoring tab.",
             xalign=0,
             wrap=True,

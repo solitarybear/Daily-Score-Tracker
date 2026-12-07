@@ -42,9 +42,15 @@ class DailyScoreWindow(Adw.ApplicationWindow):
         )
         self.analytics = AnalyticsView(repo, self.toast)
         self.history = HistoryView(repo, self.open_date, self.toast)
-        self.stack.add_titled(self.dashboard, "dashboard", "Dashboard")
-        self.stack.add_titled(self.analytics, "analytics", "Analytics")
-        self.stack.add_titled(self.history, "history", "History")
+        self.stack.add_titled_with_icon(
+            self.dashboard, "dashboard", "Dashboard", "go-home-symbolic"
+        )
+        self.stack.add_titled_with_icon(
+            self.analytics, "analytics", "Analytics", "x-office-spreadsheet-symbolic"
+        )
+        self.stack.add_titled_with_icon(
+            self.history, "history", "History", "document-open-recent-symbolic"
+        )
 
         switcher = Adw.ViewSwitcher()
         switcher.set_stack(self.stack)
