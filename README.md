@@ -1,6 +1,6 @@
 # Daily Score Tracker
 
-[![Tests](https://github.com/solitarybear/Daily-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/solitarybear/Daily-tracker/actions/workflows/tests.yml)
+[![Tests](https://github.com/solitarybear/Daily-Score-Tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/solitarybear/Daily-Score-Tracker/actions/workflows/tests.yml)
 
 A GTK4/libadwaita desktop app for Linux that turns a daily routine into a score out of 100. You log activities (study time, sleep, exercise, habits), the app scores them against a configurable, versioned policy, and charts the trends. Everything runs offline and is stored in a local SQLite database.
 
