@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "daily-score-tracker"
 version = "1.0.0"
-description = "A native Ubuntu desktop application for daily score tracking and analytics"
+description = "A GTK4 desktop app for daily routine scoring and analytics"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
 

@@ -1,6 +1,18 @@
 # Daily Score Tracker
 
-A native Ubuntu desktop app for recording, calculating, visualizing, and analyzing a daily score out of 100. It works fully offline, stores everything in SQLite, and keeps historical scoring versions interpretable.
+[![Tests](https://github.com/solitarybear/Daily-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/solitarybear/Daily-tracker/actions/workflows/tests.yml)
+
+A GTK4/libadwaita desktop app for Linux that turns a daily routine into a score out of 100. You log activities (study time, sleep, exercise, habits), the app scores them against a configurable, versioned policy, and charts the trends. Everything runs offline and is stored in a local SQLite database.
+
+## Screenshots
+
+| Dashboard | Analytics |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Analytics](docs/screenshots/analytics.png) |
+| **History** | **Settings** |
+| ![History](docs/screenshots/history.png) | ![Settings](docs/screenshots/settings.png) |
+
+Screenshots use generated demo data. Regenerate them with `.venv/bin/python scripts/take_screenshots.py` (add `--light` for the light theme); it uses a temporary database and never touches your own.
 
 ## Features
 
@@ -17,7 +29,7 @@ A native Ubuntu desktop app for recording, calculating, visualizing, and analyzi
 
 ## Requirements
 
-Tested on Ubuntu 24.04 with:
+Developed and tested on Ubuntu 24.04 with:
 
 - Python 3.12
 - GTK 4.14
@@ -26,19 +38,17 @@ Tested on Ubuntu 24.04 with:
 - SQLite 3.45
 - pytest 7.4 for the test suite
 
-The runtime uses Ubuntu packages rather than pip-installed GUI packages:
+GTK bindings come from the distribution rather than pip:
 
 ```bash
 sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 sqlite3
 ```
 
-Those packages are already installed on this machine. The project-local `.venv` is intentionally created with `--system-site-packages` because PyGObject is a compiled distro package and cannot be reliably installed into an isolated venv without build dependencies.
-
-No large dependency download is required. No paid API, account, telemetry, or network connection is used.
+The project venv is created with `--system-site-packages` so it can use the distro's PyGObject, which is a compiled package that is awkward to build inside an isolated venv. There are no third-party runtime dependencies, and the app makes no network requests.
 
 ## Install and launch
 
-From this directory:
+From the repository root:
 
 ```bash
 ./install.sh
@@ -58,7 +68,7 @@ Development launch:
 ./run.sh
 ```
 
-The launcher symlink resolves back to this project, so keep the project directory in place. To remove the launcher and icon but keep your data:
+The launcher points at the cloned repository, so rerun `./install.sh` if you move it. To remove the launcher and icon but keep your data:
 
 ```bash
 ./uninstall.sh
@@ -96,7 +106,7 @@ Default sections:
 | Obligations | 3 |
 | **Total** | **100** |
 
-The original handwritten draft added up to 102. The initial configuration resolves that by reducing Study & Work from 62 to 60. Nothing is hidden or silently normalized; the weight budget and activity allocations are visible in Settings. The app rejects publishing unless section weights total 100 and each section's activity points match its section weight.
+Weights are never normalized behind the user's back. The app refuses to publish a configuration unless section weights total exactly 100 and each section's activity points add up to its section weight; Settings shows the remaining budget while editing.
 
 ### Study and work
 
@@ -130,7 +140,7 @@ Bedtime and wake time are recorded with the duration value, so duration and sche
 - **Duration:** proportional or acceptable-interval credit. Values are capped safely and invalid/zero targets do not crash scoring.
 - **Obligation:** full points for a completed queued task or the configured minutes, otherwise proportional minutes.
 
-Missing inputs produce a provisional score and an `Incomplete` badge. A recorded “not done” value and an unrecorded value are different states. Analytics exclude incomplete days from averages and treats days with no saved entry as gaps, never as zero-score days.
+Missing inputs produce a provisional score and an `Incomplete` badge. A recorded “not done” value and an unrecorded value are different states. Analytics exclude incomplete days from averages and treat days with no saved entry as gaps, never as zero-score days.
 
 ## Scoring versions and history
 
@@ -159,7 +169,7 @@ Backup is a complete SQLite copy. Restore validates the selected database before
 .venv/bin/python -m pytest -q
 ```
 
-Current result: **48 tests passed**. Coverage includes:
+The scoring, persistence, and analytics tests do not import GTK, so they run in CI on a plain Python install (see `.github/workflows/tests.yml`). Coverage includes:
 
 - every scoring method and edge cases (zero targets, caps, missing values, unacceptable intervals, schedules, disabled sections)
 - configuration validation and weight/allocation invariants
@@ -168,7 +178,7 @@ Current result: **48 tests passed**. Coverage includes:
 - analytics summaries, gaps, metrics, habits, correlations, and comparisons
 - date boundary and cross-midnight sleep calculations
 
-UI construction and interaction smoke checks can be run with:
+The UI smoke test needs a display and the GTK packages above:
 
 ```bash
 timeout 30s .venv/bin/python -m daily_score --smoke-test
@@ -214,6 +224,7 @@ daily_score/
     charts.py            Cairo score ring, trend chart, heatmap
     style.css            light/dark-compatible styling
 tests/                    pytest unit and integration tests
+scripts/                  screenshot generator (demo data)
 assets/                   application icon
 packaging/                desktop entry template
 ```
@@ -225,10 +236,10 @@ See [docs/architecture.md](docs/architecture.md) for the data model and flows.
 ## Troubleshooting
 
 - **`ImportError: cannot import name ... from gi.repository`**: install `gir1.2-gtk-4.0` and `gir1.2-adw-1`, then recreate the venv with `python3 -m venv --system-site-packages .venv`.
-- **Launcher does nothing**: confirm `~/.local/bin/daily-score-tracker --smoke-test` works. The desktop entry points at this project's absolute path; moving the project requires rerunning `./install.sh`.
+- **Launcher does nothing**: confirm `~/.local/bin/daily-score-tracker --smoke-test` works. The desktop entry stores the repository's absolute path, so rerun `./install.sh` after moving it.
 - **No icon in the app menu**: the desktop entry uses the absolute icon path in `assets/`. Re-run `./install.sh` if the project moved.
 - **Database error**: back up the database file first. Restore a known-good backup from Settings → Data. Safety backups are under the data directory.
-- **Wayland/X11**: the app uses GTK4 and works under the current Wayland session. A display server is required for normal use.
+- **Wayland/X11**: the app runs under both via GTK4. A display server is required.
 - **Data reset**: close the app, then remove `~/.local/share/daily-score-tracker/`. This deletes all scores and backups.
 
 ## Known limitations
@@ -238,3 +249,7 @@ See [docs/architecture.md](docs/architecture.md) for the data model and flows.
 - Restore imports SQLite backups. JSON is exported for portability, but JSON is not imported back into the app.
 - The launcher is user-local and source-linked; there is no `.deb` package yet.
 - Analytics exclude incomplete days from averages by design and show them distinctly in the heatmap and trends.
+
+## License
+
+[MIT](LICENSE)
